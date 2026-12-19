@@ -3,86 +3,409 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Review Analyzer" />
   <title>Customer Review & Complaint Analyzer</title>
+
+  <!-- Custom App Icon (Slate Navy to Royal Blue with rising analytics bars) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230F172A'/%3E%3Cstop offset='100%25' stop-color='%232563EB'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Crect x='22' y='52' width='12' height='26' rx='4' fill='%2393C5FD'/%3E%3Crect x='44' y='36' width='12' height='42' rx='4' fill='%23FFFFFF'/%3E%3Crect x='66' y='22' width='12' height='56' rx='4' fill='%2334D399'/%3E%3C/svg%3E" />
+
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body { background: #f4f6f9; color: #1e293b; margin: 0; padding: 30px 16px; }
-    .container { max-width: 820px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 14px; box-shadow: 0 6px 24px rgba(15,23,42,0.08); }
-    h1 { margin-top: 0; font-size: 24px; color: #0f172a; }
-    p.subtitle { color: #64748b; margin-top: -10px; margin-bottom: 24px; font-size: 14px; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
-    input, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
-    textarea { min-height: 130px; resize: vertical; }
-    button { background: #2563eb; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
-    button:hover { background: #1d4ed8; }
-    button:disabled { background: #94a3b8; cursor: not-allowed; }
-    #status { margin-top: 12px; font-size: 14px; color: #475569; }
-    #report { margin-top: 28px; display: none; border-top: 1px solid #e2e8f0; padding-top: 24px; }
-    .summary { background: #f8fafc; border-left: 4px solid #2563eb; padding: 14px; border-radius: 6px; margin-bottom: 20px; }
-    .bar-wrap { display: flex; height: 22px; border-radius: 6px; overflow: hidden; margin: 8px 0 6px; }
-    .pos { background: #16a34a; } .neu { background: #eab308; } .neg { background: #dc2626; }
-    .legend { display: flex; gap: 18px; font-size: 13px; color: #475569; margin-bottom: 20px; }
-    .card { background: #fff1f2; border: 1px solid #fecdd3; padding: 12px 14px; border-radius: 8px; margin-bottom: 10px; }
-    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px; background: #dc2626; color: #fff; margin-left: 8px; }
-    ul { padding-left: 20px; line-height: 1.6; }
-    h3 { margin-bottom: 8px; color: #0f172a; }
+    :root {
+      --navy: #0F172A;
+      --slate: #1E293B;
+      --blue: #2563EB;
+      --blue-hover: #1D4ED8;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+
+      --neg-bg: #FEF2F2;
+      --neg-border: #FECACA;
+      --neg-text: #DC2626;
+
+      --neu-bg: #FFFBEB;
+      --neu-border: #FDE68A;
+      --neu-text: #D97706;
+
+      --pos-bg: #ECFDF5;
+      --pos-border: #A7F3D0;
+      --pos-text: #059669;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1E3A8A 100%);
+      color: #FFFFFF;
+      padding: 28px 26px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-icon {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero h1 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+    .hero p { font-size: 0.92rem; color: #CBD5E1; margin-top: 4px; }
+
+    /* Input Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #F8FAFC;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      background: #FFFFFF;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    textarea { min-height: 150px; resize: vertical; }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: #F1F5F9;
+      color: var(--slate);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: #E2E8F0; }
+
+    /* Loading state */
+    .loader {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #E2E8F0;
+      border-top-color: var(--blue);
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      animation: fadeUp 0.45s ease forwards;
+    }
+
+    /* Results */
+    #results { display: none; }
+
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Sentiment Bar */
+    .sentiment-bar {
+      height: 14px;
+      width: 100%;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 14px 0 10px;
+    }
+
+    .bar-seg {
+      height: 100%;
+      width: 0%;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-neg { background: var(--neg-text); }
+    .bar-neu { background: var(--neu-text); }
+    .bar-pos { background: var(--pos-text); }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* Insight Cards */
+    .insight-list { display: grid; gap: 12px; margin-top: 12px; }
+
+    .insight-item {
+      border-radius: 12px;
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .insight-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .item-neg { background: var(--neg-bg); border-color: var(--neg-border); }
+    .item-neu { background: var(--neu-bg); border-color: var(--neu-border); }
+    .item-pos { background: var(--pos-bg); border-color: var(--pos-border); }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .item-title { font-weight: 700; font-size: 0.96rem; color: var(--navy); }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-neg { background: #FEE2E2; color: var(--neg-text); }
+    .badge-neu { background: #FEF3C7; color: var(--neu-text); }
+    .badge-pos { background: #D1FAE5; color: var(--pos-text); }
+
+    .quote {
+      font-size: 0.85rem;
+      color: #475569;
+      font-style: italic;
+      margin: 6px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid rgba(15, 23, 42, 0.15);
+    }
+
+    .action-text { font-size: 0.9rem; color: var(--slate); }
+    .error-box {
+      display: none;
+      background: var(--neg-bg);
+      border: 1px solid var(--neg-border);
+      color: var(--neg-text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Customer Review & Complaint Analyzer</h1>
-    <p class="subtitle">Turn messy customer reviews into sentiment breakdowns and actionable business insights.</p>
-
-    <label for="brand">Brand / Product Name</label>
-    <input id="brand" type="text" placeholder="e.g., Minimalist Salicylic Acid Serum" />
-
-    <label for="reviews">Paste Customer Reviews</label>
-    <textarea id="reviews" placeholder="Paste 5–20 customer reviews here..."></textarea>
-
-    <button id="analyzeBtn" onclick="analyze()">Analyze Reviews</button>
-    <div id="status"></div>
-
-    <div id="report">
-      <div class="summary"><strong>Executive Summary:</strong> <span id="execSummary"></span></div>
-
-      <h3>Sentiment Breakdown</h3>
-      <div class="bar-wrap">
-        <div id="posBar" class="pos"></div>
-        <div id="neuBar" class="neu"></div>
-        <div id="negBar" class="neg"></div>
+    <header class="hero">
+      <div class="hero-icon">
+        <svg width="28" height="28" viewBox="0 0 100 100" fill="none">
+          <rect x="16" y="48" width="16" height="36" rx="5" fill="#93C5FD"/>
+          <rect x="42" y="30" width="16" height="54" rx="5" fill="#FFFFFF"/>
+          <rect x="68" y="14" width="16" height="70" rx="5" fill="#34D399"/>
+        </svg>
       </div>
-      <div class="legend" id="legend"></div>
+      <div>
+        <h1>Customer Review & Complaint Analyzer</h1>
+        <p>Turn unstructured feedback into prioritized fixes, growth tweaks, and marketing wins.</p>
+      </div>
+    </header>
 
-      <h3>Top Recurring Complaints</h3>
-      <div id="complaints"></div>
+    <section class="card">
+      <label for="brand">Brand / Product Name</label>
+      <input id="brand" type="text" placeholder="e.g., Aqualogica Papaya Sunscreen" />
 
-      <h3>Top Strengths</h3>
-      <ul id="strengths"></ul>
+      <label for="reviews">Paste Customer Reviews</label>
+      <textarea id="reviews" placeholder="Paste 5–20 customer reviews here..."></textarea>
 
-      <h3>Actionable Business Recommendations</h3>
-      <ul id="recs"></ul>
+      <div class="btn-row">
+        <button id="analyzeBtn" class="btn-primary" onclick="runAnalysis()">Analyze Reviews</button>
+      </div>
+      <div id="errorBox" class="error-box"></div>
+    </section>
+
+    <div id="loader" class="loader">
+      <div class="spinner"></div>
+      Analyzing sentiment clusters and ranking top business actions...
+    </div>
+
+    <div id="results">
+      <section class="card reveal" style="animation-delay: 0.05s;">
+        <div class="summary-header">
+          <div class="section-title">Executive Summary</div>
+          <button id="copyBtn" class="btn-secondary" style="padding: 7px 14px; font-size: 0.82rem;" onclick="copyReport()">Copy Report</button>
+        </div>
+        <p id="execSummary" style="color: #334155; font-size: 0.95rem;"></p>
+
+        <div class="sentiment-bar">
+          <div id="barNeg" class="bar-seg bar-neg"></div>
+          <div id="barNeu" class="bar-seg bar-neu"></div>
+          <div id="barPos" class="bar-seg bar-pos"></div>
+        </div>
+        <div class="legend">
+          <span style="color: var(--neg-text);"><span class="dot" style="background: var(--neg-text);"></span>Negative: <span id="pctNeg">0%</span></span>
+          <span style="color: var(--neu-text);"><span class="dot" style="background: var(--neu-text);"></span>Neutral: <span id="pctNeu">0%</span></span>
+          <span style="color: var(--pos-text);"><span class="dot" style="background: var(--pos-text);"></span>Positive: <span id="pctPos">0%</span></span>
+        </div>
+      </section>
+
+      <section class="card reveal" style="animation-delay: 0.15s;">
+        <div class="section-title" style="color: var(--neg-text);">1. Priority Fixes (Negative Reviews)</div>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-top: 2px;">Ranked from highest impact to lowest so your team fixes what matters most first.</p>
+        <div id="negList" class="insight-list"></div>
+      </section>
+
+      <section class="card reveal" style="animation-delay: 0.25s;">
+        <div class="section-title" style="color: var(--neu-text);">2. Growth Opportunities (Neutral Reviews)</div>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-top: 2px;">Small, smart tweaks to convert average impressions into 5-star reviews.</p>
+        <div id="neuList" class="insight-list"></div>
+      </section>
+
+      <section class="card reveal" style="animation-delay: 0.35s;">
+        <div class="section-title" style="color: var(--pos-text);">3. Keep & Amplify (Positive Reviews)</div>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-top: 2px;">What customers already love—ready to highlight in ads, product pages, and retention.</p>
+        <div id="posList" class="insight-list"></div>
+      </section>
     </div>
   </div>
 
   <script>
-    async function analyze() {
+    let lastReportText = "";
+
+    async function runAnalysis() {
       const brand = document.getElementById("brand").value.trim();
       const reviews = document.getElementById("reviews").value.trim();
-      const status = document.getElementById("status");
+      const errorBox = document.getElementById("errorBox");
+      const loader = document.getElementById("loader");
+      const results = document.getElementById("results");
       const btn = document.getElementById("analyzeBtn");
-      const report = document.getElementById("report");
 
+      errorBox.style.display = "none";
       if (!brand || !reviews) {
-        status.textContent = "Please enter both a brand name and some reviews.";
+        errorBox.textContent = "Please enter both a Brand / Product Name and at least a few reviews.";
+        errorBox.style.display = "block";
         return;
       }
 
       btn.disabled = true;
-      status.textContent = "Analyzing reviews with Gemini AI...";
-      report.style.display = "none";
+      results.style.display = "none";
+      loader.style.display = "block";
 
       try {
-        const res = await fetch("/analyze-reviews", {
+        const res = await fetch("/analyze", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ brand_name: brand, reviews_text: reviews })
@@ -90,36 +413,89 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Something went wrong.");
 
-        document.getElementById("execSummary").textContent = data.executive_summary;
-
-        const { positive_percent: p, neutral_percent: n, negative_percent: neg } = data.sentiment;
-        document.getElementById("posBar").style.width = p + "%";
-        document.getElementById("neuBar").style.width = n + "%";
-        document.getElementById("negBar").style.width = neg + "%";
-        document.getElementById("legend").innerHTML = `
-          <span>🟢 Positive: <b>${p}%</b></span>
-          <span>🟡 Neutral: <b>${n}%</b></span>
-          <span>🔴 Negative: <b>${neg}%</b></span>
-        `;
-
-        document.getElementById("complaints").innerHTML = data.top_complaints.map(c => `
-          <div class="card">
-            <strong>${c.issue}</strong><span class="badge">${c.severity}</span><br/>
-            <small>Frequency: ${c.frequency_estimate}</small><br/>
-            <em>"${c.sample_quote}"</em>
-          </div>
-        `).join("");
-
-        document.getElementById("strengths").innerHTML = data.top_strengths.map(s => `<li>${s}</li>`).join("");
-        document.getElementById("recs").innerHTML = data.business_recommendations.map(r => `<li>${r}</li>`).join("");
-
-        report.style.display = "block";
-        status.textContent = "Analysis complete!";
+        renderReport(brand, data);
       } catch (err) {
-        status.textContent = "Error: " + err.message;
+        errorBox.textContent = err.message;
+        errorBox.style.display = "block";
       } finally {
         btn.disabled = false;
+        loader.style.display = "none";
       }
+    }
+
+    function renderReport(brand, data) {
+      document.getElementById("execSummary").textContent = data.executive_summary;
+      document.getElementById("pctNeg").textContent = data.negative_percent + "%";
+      document.getElementById("pctNeu").textContent = data.neutral_percent + "%";
+      document.getElementById("pctPos").textContent = data.positive_percent + "%";
+
+      // Render Negative Fixes
+      const negList = document.getElementById("negList");
+      negList.innerHTML = data.negative_fixes.map(item => `
+        <div class="insight-item item-neg">
+          <div class="item-top">
+            <span class="item-title">${item.issue}</span>
+            <span class="badge badge-neg">${item.severity} • ${item.frequency}</span>
+          </div>
+          <div class="quote">"${item.sample_quote}"</div>
+          <div class="action-text"><strong>Top Fix Idea:</strong> ${item.top_fix_idea}</div>
+        </div>
+      `).join("");
+
+      // Render Neutral Opportunities
+      const neuList = document.getElementById("neuList");
+      neuList.innerHTML = data.neutral_opportunities.map(item => `
+        <div class="insight-item item-neu">
+          <div class="item-top">
+            <span class="item-title">${item.theme}</span>
+            <span class="badge badge-neu">Quick Win</span>
+          </div>
+          <div class="action-text"><strong>Upgrade Idea:</strong> ${item.upgrade_idea}</div>
+        </div>
+      `).join("");
+
+      // Render Positive Highlights
+      const posList = document.getElementById("posList");
+      posList.innerHTML = data.positive_highlights.map(item => `
+        <div class="insight-item item-pos">
+          <div class="item-top">
+            <span class="item-title">${item.strength}</span>
+            <span class="badge badge-pos">Strength</span>
+          </div>
+          <div class="quote">"${item.sample_quote}"</div>
+          <div class="action-text"><strong>Amplify Idea:</strong> ${item.amplify_idea}</div>
+        </div>
+      `).join("");
+
+      // Build plain-text report for Copy button
+      lastReportText = [
+        `${brand} — Review & Action Report`,
+        `Summary: ${data.executive_summary}`,
+        `Sentiment: ${data.negative_percent}% Negative | ${data.neutral_percent}% Neutral | ${data.positive_percent}% Positive`,
+        `\nPRIORITY FIXES:\n` + data.negative_fixes.map((i, idx) => `${idx+1}. ${i.issue} (${i.severity}): ${i.top_fix_idea}`).join("\n"),
+        `\nGROWTH OPPORTUNITIES:\n` + data.neutral_opportunities.map((i, idx) => `${idx+1}. ${i.theme}: ${i.upgrade_idea}`).join("\n"),
+        `\nAMPLIFY & KEEP:\n` + data.positive_highlights.map((i, idx) => `${idx+1}. ${i.strength}: ${i.amplify_idea}`).join("\n")
+      ].join("\n");
+
+      document.getElementById("results").style.display = "block";
+
+      // Animate sentiment bar from 0 to actual widths
+      document.getElementById("barNeg").style.width = "0%";
+      document.getElementById("barNeu").style.width = "0%";
+      document.getElementById("barPos").style.width = "0%";
+      setTimeout(() => {
+        document.getElementById("barNeg").style.width = data.negative_percent + "%";
+        document.getElementById("barNeu").style.width = data.neutral_percent + "%";
+        document.getElementById("barPos").style.width = data.positive_percent + "%";
+      }, 100);
+    }
+
+    async function copyReport() {
+      if (!lastReportText) return;
+      await navigator.clipboard.writeText(lastReportText);
+      const copyBtn = document.getElementById("copyBtn");
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy Report"), 2000);
     }
   </script>
 </body>

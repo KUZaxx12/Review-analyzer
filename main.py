@@ -7,6 +7,9 @@ from google import genai
 from google.genai import types
 
 app = FastAPI(title="Customer Review & Complaint Analyzer")
+from fastapi.staticfiles import StaticFiles
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Reads GEMINI_API_KEY from Render Environment Variables (or your terminal)
 api_key = os.getenv("GEMINI_API_KEY")

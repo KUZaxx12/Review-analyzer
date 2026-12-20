@@ -1,0 +1,105 @@
+/* Tabbed Sentiment Switcher */
+.sentiment-tabs-wrap {
+  margin: 18px 0 16px;
+}
+
+.sentiment-tabs-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sentiment-all-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.stab {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 14px;
+  padding: 10px 8px;
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stab .tab-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.stab .tab-pct {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.stab-all {
+  flex-direction: row;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 999px;
+}
+
+.stab:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* Active states matching your color psychology */
+.stab.active[data-tab="good"] {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.18);
+}
+
+.stab.active[data-tab="neutral"] {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #92400e;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.18);
+}
+
+.stab.active[data-tab="bad"] {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #991b1b;
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.18);
+}
+
+.stab.active[data-tab="all"] {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+}
+
+/* Slide panel container */
+.tab-panel {
+  display: none;
+  animation: slideTabIn 0.28s ease forwards;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes slideTabIn {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
